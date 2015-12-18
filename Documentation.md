@@ -109,6 +109,8 @@ pen.task('build', function * (){
 });
 ```
 
+Save the script as **build.js** then run it as `node ./build.js build`.
+
 Handle errors
 -------------
 
