@@ -2,6 +2,8 @@ Welcome to the penumbra wiki docs!
 
 This page is mostly code recipes using [penumbra](https://github.com/hollowdoor/penumbra).
 
+* [Manual Run](#manual_run)
+
 Basic Usage
 -----------
 
@@ -22,7 +24,7 @@ Save that as `log.js` then run it as `node path/to/log.js log`.
 
 The `log` at the end is the task you want to run. If you are unfamiliar with task runners programatic **tasks** are typically like events that listen for an argument on the command line. And sometimes *tasks* are emitted from other *tasks*, or from the program proper.
 
-### Manual Run
+### <a name="manual_run"></a> Manual Run
 
 Add this code to manually programmatically execute a task:
 
