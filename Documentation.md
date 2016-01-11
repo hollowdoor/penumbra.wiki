@@ -118,7 +118,7 @@ Just use a try/catch.
 
 ```javascript
 pen.task('build', function * (){
-    var find = yield finder(['*.js']), file;
+    var find = yield finder(['*.js'], {ignore: 'build.js'}), file;
     try{
         while(file = yield find()){
             console.log('building from '+file.name);
