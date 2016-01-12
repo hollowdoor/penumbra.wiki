@@ -133,3 +133,38 @@ pen.task('build', function * (){
 
 });
 ```
+
+Use browser-sync with penumbra-watch
+-----------------------------------
+
+```javascript
+var pen = require('penumbra')(),
+    browserify = require('browserify'),
+    bs = require('browser-sync').create(),
+    watch = require('penumbra-watch')(pen),
+    fs = require('fs');
+
+pen.task('build', function * (){
+    console.log('building');
+    try{
+        yield [
+            browserify(__dirname+'/main.src.js').bundle(),
+            fs.createWriteStream('dist/main.js')
+        ];
+
+        console.log('build was fine');
+    }catch(e){
+        console.log(e.message);
+    }
+});
+
+pen.task('serve', function * (){
+    bs.init({server: '.'});
+});
+
+pen.task('watch', ['serve'], function * (){
+    console.log('watching');
+    watch('.', 'build', bs.reload);
+});
+
+```
