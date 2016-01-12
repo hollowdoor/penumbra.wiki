@@ -171,3 +171,5 @@ pen.task('watch', ['serve'], function * (){
 });
 
 ```
+
+If you had saved your file as *tasks.js* in the console you'd run: `node tasks.js watch`
