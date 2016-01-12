@@ -137,6 +137,8 @@ pen.task('build', function * (){
 Use browser-sync with penumbra-watch
 -----------------------------------
 
+In `penumbra-watch` all `penumbra` tasks are ran before callbacks.
+
 ```javascript
 var pen = require('penumbra')(),
     browserify = require('browserify'),
@@ -164,7 +166,8 @@ pen.task('serve', function * (){
 
 pen.task('watch', ['serve'], function * (){
     console.log('watching');
-    watch('.', 'build', bs.reload);
+    //The penumbra task 'build' is run first.
+    watch('.', bs.reload, 'build');
 });
 
 ```
